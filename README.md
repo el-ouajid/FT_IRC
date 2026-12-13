@@ -1,22 +1,20 @@
 # ft_irc
 
-A C++98 Internet Relay Chat server developed as part of the 42 curriculum.
+A C++98 Internet Relay Chat server built for the 42 curriculum. It uses TCP sockets and `poll` to serve multiple clients in a single event loop.
 
-## Features
-- TCP client/server communication
-- Client registration and authentication
-- Channel membership, messaging and operator commands
-- Modular server, client, channel and command parsing components
+## Try it locally
 
-## Build and run
-Requires a C++ compiler and Make on Linux.
+On Linux, install Make and a C++ compiler, then run:
 
 ```sh
 make
 ./ircserv 6667 example-password
 ```
 
-Connect using an IRC client on localhost, port 6667, with the configured password.
+Connect your IRC client to `127.0.0.1:6667` using `example-password` as the server password. Open a second client with a different nickname, join `#demo` from both clients, and send a channel message.
 
-## Technical focus
-Socket programming, protocol parsing, state management and object-oriented design under C++98 constraints.
+## Code tour
+
+- [Server](src/Server.cpp) accepts clients, polls sockets, and dispatches commands.
+- [Parser](src/Parser.cpp) splits incoming IRC lines into commands and arguments.
+- [Command handlers](commands/) implement registration, channel membership, messages, invites, topics, and operator actions.
